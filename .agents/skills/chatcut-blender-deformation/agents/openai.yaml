@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 形变动画"
+  short_description: "为 ChatCut 制作可跳帧的形变、落浆与接触动画，检查烘焙结果"
+  default_prompt: "用 $chatcut-blender-deformation 做焦糖落在饼干上、逐渐摊开的 Blender 镜头。"
