@@ -23,16 +23,16 @@
 
 Agent 需要能向项目添加文件素材。检查生成的脚本后，右键素材选择 **Blender → 预览一帧**，先看一张中间帧。满意后选择 **渲染并导入**。已有本地 .blend 或 .py 文件也可以直接通过媒体池的 Blender 菜单打开。
 
-**多 Skill 预览版**　需要包含 [ChatCut #14157](https://github.com/ChatCut-Inc/chatcut/pull/14157) 的 Desktop 和配套预览包。直接 @Blender 时，Agent 会收到[创作指南](AGENT.md)和 [Skill 目录](descriptions.json)，再按场景读取正文。例如上面的广告可以组合摄影和布光两项。插件更新后需要重新引用。引用插件不会运行 Python。
+**目录版（0.4.0 源码）**　需要包含 [ChatCut #14158](https://github.com/ChatCut-Inc/chatcut/pull/14158) 的 Desktop 和配套构建器。旧版 0.3.1 的下载链接保留在上方。直接 @Blender 时，Agent 会收到[创作指南](AGENT.md)和 [Skill 目录](skills)，再按场景读取正文。例如上面的广告可以组合摄影和布光两项。插件更新后需要重新引用。引用插件不会运行 Python。
 
 ## 三个可直接改写的镜头
 
-从当前源码构建的插件带有 17 项技能。兼容版的创作指南和多 Skill 版的以下三项都包含完整的 Python 场景。使用仓库的本地 Agent 也可以从 [.agents/skills](.agents/skills) 选用对应模板。
+从当前源码构建的插件带有 17 项技能。兼容版把三个完整 Python 场景放在指南中。目录版按需读取对应的 scripts 文件。使用仓库的本地 Agent 也可以从 [.agents/skills](.agents/skills) 选用对应模板。
 
 | 产品扫光 | 形变与接触 | 多机位硬切 |
 | --- | --- | --- |
 | ![琥珀瓶](art/Amber.jpg) | ![焦糖铺开](art/Glaze.jpg) | ![铜环装配](art/Relay.jpg) |
-| [glass-product-shot](skills/remi-kailli/glass-product-shot.md) | [contact-motion](skills/remi-kailli/contact-motion.md) | [shot-continuity](skills/remi-kailli/shot-continuity.md) |
+| [glass-product-shot](skills/glass-product-shot/SKILL.md) | [contact-motion](skills/contact-motion/SKILL.md) | [shot-continuity](skills/shot-continuity/SKILL.md) |
 | [Amber.py](.agents/skills/chatcut-blender-product/assets/Amber.py) · 移动窄光、相机跟焦 | [Glaze.py](.agents/skills/chatcut-blender-deformation/assets/Glaze.py) · 固定拓扑、绝对形态键 | [Relay.py](.agents/skills/chatcut-blender-shots/assets/Relay.py) · 共享动作、三个切入点 |
 
 例如「做一个 3 秒焦糖淋在饼干上的微距镜头。把接触点放在画面中间，最后一秒放慢铺开的速度。」模板用参数曲面控制形状，没有求解流体。三张预览均来自 Blender 4.5.16，模板可作为独立 .py 文件交给插件。
@@ -64,19 +64,21 @@ Agent 需要能向项目添加文件素材。检查生成的脚本后，右键�
 CHATCUT_KIT=/path/to/kit sh build.sh
 ```
 
-预览版需使用支持 agent 字段的 Desktop 构建器。运行以下命令，产物与兼容版分开保存。
+目录版直接使用仓库根目录的 `plugin.json`、`AGENT.md` 和 `skills/*/SKILL.md`。`pack.mjs` 准备场景、共享模板及兼容版指南。由 ChatCut 构建器解析 YAML 元数据并打包附件。
 
 ```sh
-node pack.mjs --agent
+node pack.mjs
 P="$PWD"
 cd "$CHATCUT_REPO"
-pnpm plugin:author build "$P/.agent-src" --out "$P/Blender-agent.chatcutplugin"
+pnpm plugin:author build "$P" --out "$P/Blender-agent.chatcutplugin"
+cd "$P"
+node verify.mjs
 ```
 
 新增场景时请提供独立的后台 bpy 脚本和实渲预览。脚本只构建场景，由 [render.py](render.py) 统一负责输出。修改 Skill 后请同步检查目录描述和许可。
 
 ## 来源
 
-[skills](skills) 收录以下项目的 MIT 授权节选与改编。每份文档首行链接到固定版本，许可随源码和打包指南分发。
+[skills](skills) 收录以下项目的 MIT 授权节选与改编。每份文档末尾链接到固定版本，许可随源码和打包指南分发。
 
 [arjun988](https://github.com/arjun988/blender-skills) · [EL4CTEO](https://github.com/EL4CTEO/blender-skills) · [RobLe3](https://github.com/RobLe3/cc-blender-skill) · [aminghaseminia](https://github.com/aminghaseminia/blender-animation-skill) · [mromidev](https://github.com/mromidev/claude-blender-skills) · [Rémi Carbonne / Kailli](https://github.com/remi-kailli/blender-procedural-animation-skill)

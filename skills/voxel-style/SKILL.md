@@ -1,4 +1,7 @@
-[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: voxel-style
+description: "体素场景、网格与块状造型"
+---
 
 ## Core Tenets
 
@@ -20,3 +23,5 @@
 - Flat colors or nearest-neighbor textures
 - Atlas preferred
 - Emission for glow blocks sparingly
+
+[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style/SKILL.md) · [MIT](../arjun988/LICENSE) · Excerpt

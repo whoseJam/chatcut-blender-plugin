@@ -2,12 +2,12 @@
   "id": "whosejam.blender",
   "name": "Blender",
   "description": "用 Blender 创建三维动画，渲染后直接加入 ChatCut 媒体池。",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "engines": {
     "chatcut-plugin": "^0.1.0"
   },
   "entries": {
-    "host": "host.ts",
-    "client": "client.tsx"
+    "host": "src/host.ts",
+    "client": "src/client.tsx"
   }
 }

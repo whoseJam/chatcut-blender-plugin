@@ -1,4 +1,7 @@
-[Source](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/0b13fe9cdc30b79fc08aee9e1c29b2e395c67ede/skills/three-d-mise-en-scene/SKILL.md) · [MIT](LICENSE) · Adapted for Blender 4.5 and ChatCut
+---
+name: shot-continuity
+description: "连续动作的多机位硬切、切点检查，含三镜头机械装配脚本"
+---
 
 ### 多机位与剪辑节奏
 
@@ -13,3 +16,7 @@ for frame, camera in [(1, wide), (33, close), (61, reveal)]:
 ```
 
 每个切点检查前一帧、当帧、后一帧。若观众错过锁合，先区分是看不见、时间太短还是切镜遮住了接触。分别测试调整机位、延长停留或移动切点。锁定配音或节拍时优先调整机位。整段按目标帧率播放，确认解决了原问题。
+
+需要完整场景时，按需读取 `scripts/Relay.py`。
+
+[Source](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/0b13fe9cdc30b79fc08aee9e1c29b2e395c67ede/skills/three-d-mise-en-scene/SKILL.md) · [MIT](../remi-kailli/LICENSE) · Adapted for Blender 4.5 and ChatCut

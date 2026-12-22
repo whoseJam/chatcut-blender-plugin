@@ -1,4 +1,7 @@
-[Source](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/0b13fe9cdc30b79fc08aee9e1c29b2e395c67ede/skills/three-d-lookdev/SKILL.md) · [MIT](LICENSE) · Adapted for Blender 4.5 and ChatCut
+---
+name: glass-product-shot
+description: "玻璃瓶或金属产品广告，移动条形光与跟焦，含琥珀瓶完整 bpy 脚本"
+---
 
 ### 产品微距怎么试光
 
@@ -14,3 +17,7 @@
 | 贴图像在滑动 | 保持相机不动，单独旋转产品 | 细纹跟着表面走，反射随视角变 |
 
 确认首帧、最亮帧和落版帧的表现，再用连续帧检查闪烁。移动相机时可将对焦目标放在产品的局部坐标中，随产品运动。
+
+需要完整场景时，按需读取 `scripts/Amber.py`。
+
+[Source](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/0b13fe9cdc30b79fc08aee9e1c29b2e395c67ede/skills/three-d-lookdev/SKILL.md) · [MIT](../remi-kailli/LICENSE) · Adapted for Blender 4.5 and ChatCut

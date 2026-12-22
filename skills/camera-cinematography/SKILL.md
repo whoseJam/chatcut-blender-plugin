@@ -1,4 +1,7 @@
-[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: camera-cinematography
+description: "选择焦段、构图、景深与运镜"
+---
 
 ## Lens Guide
 
@@ -30,3 +33,5 @@ Sensor fit and resolution affect FOV — set camera sensor intentionally.
 | Locked off | Archviz / product purity |
 
 Animate camera + target empties; prefer slow ease-in/out.
+
+[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/SKILL.md) · [MIT](../arjun988/LICENSE) · Excerpt

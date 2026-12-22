@@ -1,4 +1,7 @@
-[Source](https://github.com/aminghaseminia/blender-animation-skill/blob/a49faba42745e4ea89f1496f8156f4b82c266f32/skills/motion-design/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: motion-design
+description: "动态图形的节奏、缓动与循环"
+---
 
 ## 3. Composition rules that hold up
 
@@ -43,3 +46,5 @@ Rules:
 | Camera | very soft ease-in-out, long duration |
 
 Never ease every property identically. Position, opacity, and rotation can share a curve; scale usually wants slightly tighter timing. Avoid bounce unless the brand is playful — it dates quickly and fights legibility.
+
+[Source](https://github.com/aminghaseminia/blender-animation-skill/blob/a49faba42745e4ea89f1496f8156f4b82c266f32/skills/motion-design/SKILL.md) · [MIT](../aminghaseminia/LICENSE) · Excerpt
