@@ -23,7 +23,19 @@
 
 Agent 需要能向项目添加文件素材。检查生成的脚本后，右键素材选择 **Blender → 预览一帧**，先看一张中间帧。满意后选择 **渲染并导入**。已有本地 .blend 或 .py 文件也可以直接通过媒体池的 Blender 菜单打开。
 
-**多 Skill 预览版**　需要包含 [ChatCut #14157](https://github.com/ChatCut-Inc/chatcut/pull/14157) 的 Desktop 和配套预览包。直接 @Blender 时，Agent 会收到[创作指南](AGENT.md)和 [14 项 Skill 的目录](descriptions.json)，再按场景读取正文。例如上面的广告可以组合摄影和布光两项。插件更新后需要重新引用。引用插件不会运行 Python。
+**多 Skill 预览版**　需要包含 [ChatCut #14157](https://github.com/ChatCut-Inc/chatcut/pull/14157) 的 Desktop 和配套预览包。直接 @Blender 时，Agent 会收到[创作指南](AGENT.md)和 [Skill 目录](descriptions.json)，再按场景读取正文。例如上面的广告可以组合摄影和布光两项。插件更新后需要重新引用。引用插件不会运行 Python。
+
+## 三个可直接改写的镜头
+
+从当前源码构建的插件带有 17 项技能。兼容版的创作指南和多 Skill 版的以下三项都包含完整的 Python 场景。使用仓库的本地 Agent 也可以从 [.agents/skills](.agents/skills) 选用对应模板。
+
+| 产品扫光 | 形变与接触 | 多机位硬切 |
+| --- | --- | --- |
+| ![琥珀瓶](art/Amber.jpg) | ![焦糖铺开](art/Glaze.jpg) | ![铜环装配](art/Relay.jpg) |
+| [glass-product-shot](skills/remi-kailli/glass-product-shot.md) | [contact-motion](skills/remi-kailli/contact-motion.md) | [shot-continuity](skills/remi-kailli/shot-continuity.md) |
+| [Amber.py](.agents/skills/chatcut-blender-product/assets/Amber.py) · 移动窄光、相机跟焦 | [Glaze.py](.agents/skills/chatcut-blender-deformation/assets/Glaze.py) · 固定拓扑、绝对形态键 | [Relay.py](.agents/skills/chatcut-blender-shots/assets/Relay.py) · 共享动作、三个切入点 |
+
+例如「做一个 3 秒焦糖淋在饼干上的微距镜头。把接触点放在画面中间，最后一秒放慢铺开的速度。」模板用参数曲面控制形状，没有求解流体。三张预览均来自 Blender 4.5.16，模板可作为独立 .py 文件交给插件。
 
 ## 更多实机镜头
 
@@ -65,6 +77,6 @@ pnpm plugin:author build "$P/.agent-src" --out "$P/Blender-agent.chatcutplugin"
 
 ## 来源
 
-[skills](skills) 收录以下项目的 MIT 授权节选。每份文档首行链接到固定版本，许可随源码和打包指南分发。
+[skills](skills) 收录以下项目的 MIT 授权节选与改编。每份文档首行链接到固定版本，许可随源码和打包指南分发。
 
-[arjun988](https://github.com/arjun988/blender-skills) · [EL4CTEO](https://github.com/EL4CTEO/blender-skills) · [RobLe3](https://github.com/RobLe3/cc-blender-skill) · [aminghaseminia](https://github.com/aminghaseminia/blender-animation-skill) · [mromidev](https://github.com/mromidev/claude-blender-skills)
+[arjun988](https://github.com/arjun988/blender-skills) · [EL4CTEO](https://github.com/EL4CTEO/blender-skills) · [RobLe3](https://github.com/RobLe3/cc-blender-skill) · [aminghaseminia](https://github.com/aminghaseminia/blender-animation-skill) · [mromidev](https://github.com/mromidev/claude-blender-skills) · [Rémi Carbonne / Kailli](https://github.com/remi-kailli/blender-procedural-animation-skill)

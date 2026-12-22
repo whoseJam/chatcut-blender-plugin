@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 多镜头调度"
+  short_description: "把故事节拍变成 Blender 相机切点，检查跨镜头的动作连续性"
+  default_prompt: "用 $chatcut-blender-shots 做三个镜头的装配动画，先交代装置，再切到触点，最后拉开。"

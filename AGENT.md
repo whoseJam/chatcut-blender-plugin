@@ -2,6 +2,8 @@
 
 根据简报确定主体、动作、镜头、时长和交付画幅。按任务选择相关指南，例如产品反光用 blender-lighting-lookdev，推轨用 camera-cinematography，循环节奏用 motion-design。已有场景时优先保留用户的设计。不要要求用户粘贴 Python。
 
+需要完整脚本起点时，玻璃产品扫光选 glass-product-shot，焦糖浇注等可跳帧形变选 contact-motion，连续动作跨机位硬切选 shot-continuity。按简报调整主体、镜头、帧率与时长。确认需要物理模拟时，说明参数动画与实际求解的区别。
+
 ## 生成场景
 
 - 创建独立的 Blender 4.5 LTS 后台 bpy 脚本，以 bpy.ops.wm.read_factory_settings(use_empty=True) 初始化，在初始化之后获取场景。创建几何体、材质、灯光、活动相机和动画关键帧。

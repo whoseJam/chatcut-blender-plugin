@@ -7,6 +7,12 @@ import {
 } from "node:fs";
 const read = (file) => readFileSync(file, "utf8");
 const scenes = ["Threshold", "Harbor", "Helix", "Orbit", "Wave"];
+// ChatCut receives text only. Embed the same editable examples used by local agents.
+const examples = {
+  "glass-product-shot": "chatcut-blender-product/assets/Amber.py",
+  "contact-motion": "chatcut-blender-deformation/assets/Glaze.py",
+  "shot-continuity": "chatcut-blender-shots/assets/Relay.py",
+};
 const descriptions = JSON.parse(read("descriptions.json"));
 const skills = new Map(),
   notices = [];
@@ -16,6 +22,7 @@ for (const folder of [
   "aminghaseminia",
   "arjun988",
   "mromidev",
+  "remi-kailli",
 ]) {
   if (folder.startsWith(".")) continue;
   const dir = "skills/" + folder + "/";
@@ -27,10 +34,16 @@ for (const folder of [
     const name = file.slice(0, -3);
     if (skills.has(name) || !descriptions[name])
       throw Error("Invalid skill: " + name);
+    const example = examples[name];
+    const content = [body.join("\n").trim()];
+    if (example) {
+      const code = read(".agents/skills/" + example).trimEnd();
+      content.push("### 独立场景示例", "```python\n" + code + "\n```");
+    }
     skills.set(name, {
       name,
       description: descriptions[name],
-      content: body.join("\n").trim(),
+      content: content.join("\n\n"),
     });
     notices.push(file + " " + source);
   }

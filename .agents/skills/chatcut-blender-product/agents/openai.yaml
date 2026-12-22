@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 产品特写"
+  short_description: "为 ChatCut 设计玻璃、金属和产品广告的灯光与微距运镜"
+  default_prompt: "用 $chatcut-blender-product 做一段三秒的琥珀玻璃瓶扫光特写。"
