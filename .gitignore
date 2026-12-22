@@ -4,3 +4,7 @@
 *.log
 .DS_Store
 /.agent-src/
+/src/plugin.json
+/skills/glass-product-shot/scripts/Amber.py
+/skills/contact-motion/scripts/Glaze.py
+/skills/shot-continuity/scripts/Relay.py

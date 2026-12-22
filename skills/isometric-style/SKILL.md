@@ -1,4 +1,7 @@
-[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: isometric-style
+description: "等距微缩场景与正交构图"
+---
 
 # Isometric Style
 
@@ -27,3 +30,5 @@ Readable dioramas. True iso framing. Tile-aware assets.
 
 - Soft key + cool fill common for dioramas
 - Slight AO / ground shadow for lift
+
+[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style/SKILL.md) · [MIT](../arjun988/LICENSE) · Excerpt

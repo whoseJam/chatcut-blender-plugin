@@ -1,4 +1,7 @@
-[Source](https://github.com/RobLe3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/orbital-hud-motion/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: orbital-hud-motion
+description: "环形界面元素与轨道运动"
+---
 
 ## Design rules
 
@@ -23,3 +26,5 @@
    - subtle rotation (1–12 degrees per loop, not full spin unless requested);
    - marker opacity/scale blips at beats.
 4. Render a contact sheet with subject-only and with-HUD views.
+
+[Source](https://github.com/RobLe3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/orbital-hud-motion/SKILL.md) · [MIT](../RobLe3/LICENSE) · Excerpt

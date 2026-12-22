@@ -1,4 +1,7 @@
-[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lowpoly-style/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: lowpoly-style
+description: "低多边形造型与面片质感"
+---
 
 ## Core Rules
 
@@ -24,3 +27,5 @@
 - Minimal roughness variation
 - Emissive for screens/lights
 - No PBR micro-detail
+
+[Source](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lowpoly-style/SKILL.md) · [MIT](../arjun988/LICENSE) · Excerpt

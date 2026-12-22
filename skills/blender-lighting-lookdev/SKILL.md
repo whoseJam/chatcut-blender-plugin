@@ -1,4 +1,7 @@
-[Source](https://github.com/EL4CTEO/blender-skills/blob/164b01d081a3a45920402b527c0dddb4b02a3b14/skills/blender-lighting-lookdev/SKILL.md) · [MIT](LICENSE) · Excerpt
+---
+name: blender-lighting-lookdev
+description: "产品材质、反射和布光调试"
+---
 
 ## Shape the light
 
@@ -9,3 +12,5 @@
 | Interior | Start from openings and practical light positions. Add indirect bounce deliberately. | Check contact shadows, corner brightness and color spill at matched exposure. |
 
 | Character | Broad key, gentle fill, hair separation and an eye catchlight | Check eyes, hairline, skin and shadow softness against the background. |
+
+[Source](https://github.com/EL4CTEO/blender-skills/blob/164b01d081a3a45920402b527c0dddb4b02a3b14/skills/blender-lighting-lookdev/SKILL.md) · [MIT](../EL4CTEO/LICENSE) · Excerpt
