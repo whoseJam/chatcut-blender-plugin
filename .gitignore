@@ -3,3 +3,4 @@
 *.chatcutplugin
 *.log
 .DS_Store
+/.agent-src/
