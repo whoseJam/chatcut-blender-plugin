@@ -1,11 +1,13 @@
 import type { PluginHostContext } from "@chatcut/plugin";
 import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
 import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, mkdirSync, statSync, rmSync } from "node:fs";
+import { writeFileSync, mkdirSync, statSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, join, dirname } from "node:path";
+import { basename, join, dirname, isAbsolute } from "node:path";
 import { randomUUID } from "node:crypto";
-import { Wave, render } from "./scripts";
+import { install, bytes, privateBinary } from "./install";
+import { findBlender } from "./runtime";
+import { scripts, render, guide } from "./scripts";
 
 type State = { stage: string; detail: string };
 export class Blender extends TypertRemoteService {
@@ -20,51 +22,147 @@ export class Blender extends TypertRemoteService {
     });
   }
 
+  private download?: AbortController;
+  @Remote runtime(): { path: string; bytes: number } {
+    return { path: findBlender(privateBinary) || "", bytes };
+  }
+  @Remote setup(): { stage: string; detail: string } {
+    if (
+      this.download ||
+      this.child ||
+      this.disposed ||
+      this.state.stage === "importing"
+    )
+      return this.state;
+    if (findBlender(privateBinary))
+      return (this.state = { stage: "installed", detail: "" });
+    const controller = (this.download = new AbortController());
+    this.state = { stage: "downloading", detail: "0%" };
+    void install(controller.signal, (stage, detail) => {
+      this.state = { stage, detail };
+    })
+      .then(() => {
+        this.state = { stage: "installed", detail: "" };
+      })
+      .catch((e) => {
+        this.state = controller.signal.aborted
+          ? { stage: "cancelled", detail: "" }
+          : { stage: "failed", detail: String(e) };
+      })
+      .finally(() => {
+        this.download = undefined;
+      });
+    return this.state;
+  }
   @Remote status(): { stage: string; detail: string } {
     return this.state;
   }
   @Remote cancel(): { stage: string; detail: string } {
+    this.download?.abort();
     if (this.child && this.state.stage === "rendering") {
       this.state = { stage: "stopping", detail: "" };
       this.child.kill("SIGKILL");
     }
     return this.state;
   }
-  @Remote start(script: string): { stage: string; detail: string } {
-    if (this.child || this.disposed || this.state.stage === "importing")
+  @Remote async addGuide(): Promise<string> {
+    const dir = join(
+      homedir(),
+      "Movies",
+      "ChatCut Blender",
+      "Guides",
+      randomUUID(),
+    );
+    mkdirSync(dir, { recursive: true });
+    const path = join(dir, "Blender Guide.md");
+    writeFileSync(path, guide, { flag: "wx" });
+    return (
+      await this.host.assets!.import({
+        type: "file",
+        source: { type: "file", path },
+      })
+    ).assetId;
+  }
+  @Remote async fromAsset(
+    assetId: string,
+    preview: boolean,
+  ): Promise<{ stage: string; detail: string }> {
+    const result = await this.host.assets!.resolve(assetId);
+    if (result.status !== "ready" || result.source.type !== "file")
+      throw Error("Scene unavailable: " + result.status);
+    const { project } = await this.host.project!.read();
+    const asset = project.assets[assetId];
+    if (asset?.type !== "file") throw Error("Scene unavailable");
+    return this.launch(
+      result.source.path,
+      "",
+      preview,
+      asset.originalFilename || asset.filename,
+    );
+  }
+  @Remote start(
+    script: string,
+    template: string,
+    preview: boolean,
+  ): { stage: string; detail: string } {
+    return this.launch(script, template, preview, script);
+  }
+  private launch(
+    script: string,
+    template: string,
+    preview: boolean,
+    filename: string,
+  ): State {
+    if (
+      this.download ||
+      this.child ||
+      this.disposed ||
+      this.state.stage === "importing"
+    )
       return this.state;
     try {
-      if (script && (!script.endsWith(".py") || !statSync(script).isFile()))
-        throw Error("Invalid Python file");
-      const binary = [
-        join(homedir(), "Applications/Blender 4.5.app"),
-        "/Applications/Blender.app",
-        join(homedir(), "Applications/Blender.app"),
-      ]
-        .map((p) => join(p, "Contents/MacOS/Blender"))
-        .find((p) => existsSync(p));
+      const binary = findBlender(privateBinary);
+      if (!binary) return (this.state = { stage: "missing", detail: "" });
+      const blend = filename.toLowerCase().endsWith(".blend");
+      if (
+        script &&
+        (!isAbsolute(script) ||
+          (!blend && !filename.toLowerCase().endsWith(".py")) ||
+          !statSync(script).isFile())
+      )
+        throw Error("Invalid Blender scene");
+      if (!script && !Object.hasOwn(scripts, template))
+        throw Error("Select a scene");
       const dir = join(homedir(), "Movies", "ChatCut Blender");
       mkdirSync(dir, { recursive: true });
-      const output = join(
+      const label = script
+        ? basename(filename).replace(/\.(py|blend)$/i, "")
+        : template;
+      const stem = join(
         dir,
-        (script ? basename(script, ".py") : "Wave") +
+        label.replace(/[^a-zA-Z0-9_一-龥-]/gu, "_").slice(0, 60) +
           "-" +
-          randomUUID().slice(0, 8) +
-          ".mp4",
+          randomUUID().slice(0, 12),
       );
+      const output = stem + (preview ? ".jpg" : ".mp4");
+
       const args = [
         "-b",
         "--factory-startup",
         "--disable-autoexec",
         "--python-exit-code",
         "1",
-        ...(script ? ["--python", script] : ["--python-expr", Wave]),
+        ...(blend
+          ? [script]
+          : script
+            ? ["--python", script]
+            : ["--python-expr", scripts[template as keyof typeof scripts]]),
         "--python-expr",
         render,
         "--",
         output,
       ];
-      const child = (this.child = spawn(binary || "blender", args, {
+      const child = (this.child = spawn(binary, args, {
         cwd: script ? dirname(script) : dir,
       }));
       this.state = { stage: "rendering", detail: "" };
@@ -80,7 +178,7 @@ export class Blender extends TypertRemoteService {
       child.once("error", (e) => {
         log = e.message;
       });
-      child.once("close", async (code) => {
+      child.once("close", async (exitCode) => {
         this.child = undefined;
         try {
           if (this.disposed || this.state.stage === "stopping") {
@@ -88,17 +186,17 @@ export class Blender extends TypertRemoteService {
             rmSync(output, { force: true });
             return;
           }
-          if (code !== 0 || !statSync(output).size) {
+          if (exitCode !== 0 || !statSync(output).size) {
             rmSync(output, { force: true });
-            throw Error(log.slice(-900) || "Blender exited " + code);
+            throw Error(log.slice(-900) || "Blender exited " + exitCode);
           }
           this.state = { stage: "importing", detail: output };
           await this.host.assets!.import({
             source: { type: "file", path: output },
-            type: "video",
+            type: preview ? "image" : "video",
             skipTranscription: true,
           });
-          this.state = { stage: "done", detail: output };
+          this.state = { stage: preview ? "still" : "done", detail: output };
         } catch (e) {
           this.state = {
             stage: "failed",
@@ -114,7 +212,7 @@ export class Blender extends TypertRemoteService {
     return this.state;
   }
 }
-export const inject = ["typert", "assets"];
+export const inject = ["typert", "assets", "project"];
 export function apply(ctx: PluginHostContext) {
   ctx.plugin(Blender);
 }

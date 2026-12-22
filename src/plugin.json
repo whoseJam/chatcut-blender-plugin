@@ -1,8 +1,13 @@
 {
   "id": "whosejam.blender",
-  "name": "Blender · Code2Video",
-  "version": "0.1.0",
-  "description": "Render trusted local Blender Python scenes into project video assets.",
-  "engines": { "chatcut-plugin": "^0.1.0" },
-  "entries": { "host": "host.ts", "client": "client.tsx" }
+  "name": "Blender",
+  "description": "用 Blender 创建三维动画，渲染后直接加入 ChatCut 媒体池。",
+  "version": "0.3.1",
+  "engines": {
+    "chatcut-plugin": "^0.1.0"
+  },
+  "entries": {
+    "host": "host.ts",
+    "client": "client.tsx"
+  }
 }
